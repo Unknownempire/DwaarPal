@@ -1,50 +1,138 @@
-# DwaarPal — Society Vehicle Management API
+<div align="center">
 
-DwaarPal is a Spring Boot REST API for managing residential society memberships, vehicle approvals, gates, and vehicle entry/exit records. Residents, society administrators, and security guards use authenticated, role-based endpoints to perform the actions allowed for their role.
+# DwaarPal
 
-This repository contains the Spring Boot API and a responsive React web frontend in [`frontend/`](frontend/README.md). The frontend connects to the existing endpoints; live integration verification and several backend enhancements remain pending. See the [frontend verification checklist](docs/frontend-verification.md).
+### Your society. Securely connected.
 
-## Current features
+Manage society memberships, vehicle approvals, and everyday gate movements from one place.
 
-- Resident account registration and phone/password login.
-- Stateless JWT bearer-token authentication with role-based endpoint access.
-- Public society, building, and flat catalogs used when applying for membership.
-- Resident membership applications, application history, admin decisions, and resident membership leave.
-- Resident vehicle registration, personal vehicle listing, and vehicle lookup for authorized users.
-- Admin review of pending membership applications and vehicle registrations.
-- Admin gate creation and guard gate listing.
-- Guard-recorded vehicle entry and exit, with checks for approval, society membership, gate ownership, and current vehicle location.
-- Society movement history for admins and guards, and vehicle movement history for its resident owner or active society staff.
-- Bean validation and centralized application error handling.
+**Java 21 · Spring Boot · PostgreSQL · React · TypeScript**
 
-## Roles and workflows
+[Explore the screens](#explore-dwaarpal) · [Features](#features) · [Run locally](#run-locally) · [API reference](#api-endpoints) · [Frontend guide](frontend/README.md)
 
-### Resident
+</div>
 
-1. Register an account. Public registration creates a resident account.
-2. Log in with phone and password to receive a JWT.
-3. Browse societies, buildings, and flats, then submit a membership application.
-4. Check membership application status. An active membership is required to register vehicles.
-5. Register a vehicle and check its approval status and movement history.
-6. Leave an active membership when needed; the membership record is retained as inactive.
+![DwaarPal resident dashboard with registered vehicles and illustrated welcome banner](docs/screenshots/resident-dashboard.jpg)
 
-### Society administrator
+DwaarPal brings residents, society administrators, and security guards into dedicated web workspaces. Residents apply for membership and register vehicles, administrators review requests, and guards record vehicle entry and exit at their assigned gates.
 
-An administrator with an active membership in the relevant society can review pending resident membership applications, approve or reject vehicle registrations, view society movement history, and create gates for that society.
+This repository contains the Spring Boot REST API and a responsive React frontend. The screenshots show the local application with existing demo data. Screen capture does not establish that every business rule has passed integration testing; see the [verification checklist](docs/frontend-verification.md).
 
-### Security guard
+## Explore DwaarPal
 
-A guard with an active membership in the vehicle's society can list that society's gates and record an approved vehicle's entry or exit at a gate belonging to that society. Duplicate movements that conflict with the recorded inside/outside status are rejected.
+### A place for every journey
 
-## Technology
+The resident dashboard brings vehicle registration, approval status, membership filtering, and movement history links together. Vehicle cards use distinct images for cars, bikes, and scooters, with an outline icon for other vehicles.
 
-- Java 21
-- Spring Boot 4.1.1
-- Spring MVC, Spring Security, OAuth2 Resource Server JWT support
-- Spring Data JPA / Hibernate
-- PostgreSQL
-- Flyway database migrations
-- Maven Wrapper
+### Your community at a glance
+
+View society memberships, flat details, and application status. Join a society or leave an active membership with a confirmation step.
+
+![Membership cards showing active and inactive society memberships](docs/screenshots/memberships.jpg)
+
+### Review requests for your society
+
+The administrator workspace displays the assigned society in a Managing banner. Search pending applications, review flat details, and approve requests or reject them with confirmation. Vehicle approvals use the same review interface.
+
+![Administrator membership review with society banner, request search, and approval actions](docs/screenshots/admin-review.jpg)
+
+### Keep your gate moving
+
+Guards select a working gate, look up a registration number, and review vehicle and owner details before recording an entry or exit. Registration numbers use a number plate design with a blue IND strip.
+
+<details>
+<summary><strong>View the guard vehicle lookup screen</strong></summary>
+
+![Guard vehicle lookup showing number plate, owner details, movement actions, and recent records](docs/screenshots/guard-lookup.jpg)
+
+</details>
+
+### Every journey, recorded
+
+Search history by full or partial plate number and combine the search with All, Entries, or Exits filters. Records appear newest first, with aligned movement badges and compact number plates.
+
+<details>
+<summary><strong>View movement history</strong></summary>
+
+![Movement history with plate search, entry and exit filters, and compact number plates](docs/screenshots/movement-history.jpg)
+
+</details>
+
+### A dedicated workspace for each role
+
+Sign in with a phone number and password. The account's role determines the workspace. Public registration creates resident accounts; administrators and guards are provisioned through a trusted process.
+
+<details>
+<summary><strong>View the sign-in screen</strong></summary>
+
+![DwaarPal sign-in screen](docs/screenshots/login.jpg)
+
+</details>
+
+## Features
+
+| Workspace | Available features |
+| --- | --- |
+| Resident | Account registration, membership applications and status, society leave confirmation, vehicle registration, vehicle approval status, membership filtering, and own approved vehicle history |
+| Administrator | Assigned society banner, pending membership and vehicle review, request search, approval and rejection, gate creation, and authorized movement history |
+| Guard | Assigned society and gate selection, registration number lookup, vehicle and owner details, entry and exit recording, movement confirmation, and recent history |
+| History | Case-insensitive full or partial plate search, movement type filters, manual refresh, newest-first ordering, and compact number plate display |
+| Navigation | Responsive desktop sidebar and mobile navigation, consistent line icons, Account page, and Sign out |
+
+### Membership and vehicle rules
+
+- Public society, building, and flat catalogs support membership applications.
+- Membership applications start as `PENDING`; an administrator can approve or reject them.
+- Vehicle registration requires an active resident membership and starts as `PENDING`.
+- Gate movements require an approved vehicle, active owner membership, and an authorized guard and gate.
+- The backend checks the vehicle's current location before recording entry or exit.
+- Membership leave retains the membership record as inactive.
+
+### Authentication and access
+
+- Stateless JWT bearer authentication protects API requests.
+- Spring Security controls role access; services enforce society and resource permissions.
+- Passwords are encoded with BCrypt.
+- Frontend tokens are held in memory. Session expiry and sign out clear the local session and private query cache.
+- Frontend admin pages require exactly one active society assignment. Guards with multiple assignments can choose from their assigned societies.
+- Bean validation and centralized exception handling return application errors to callers.
+
+## Built with
+
+| Layer | Technologies |
+| --- | --- |
+| Backend | Java 21, Spring Boot 4.1.1, Spring MVC |
+| Security | Spring Security, OAuth2 Resource Server JWT support, BCrypt |
+| Data | PostgreSQL, Spring Data JPA, Hibernate |
+| Migrations | Flyway |
+| Frontend | React 19, TypeScript, Vite |
+| Routing and server data | React Router, TanStack Query |
+| Styling | Responsive CSS, SVG icons, and PNG assets |
+| Build tools | Maven Wrapper, npm |
+
+## Project structure
+
+```text
+frontend/
+  src/
+    app/                  Routes and role-specific workspace layout
+    assets/               Vehicle and membership images
+    components/           Shared UI and number plate display
+    features/
+      admin/              Society assignment and request review
+      auth/               Registration, login, and session handling
+      gates/              Admin gate creation
+      memberships/        Membership applications, listing, and leave
+      movements/          Guard lookup, entry/exit, and history
+      societies/          Society, building, and flat selection
+      vehicles/           Vehicle registration and listing
+    lib/                  API request helpers
+    styles.css            Theme and responsive layouts
+src/main/java/            Backend controllers, services, repositories, DTOs, and entities
+src/main/resources/       Application configuration and Flyway migrations
+docs/                     Screenshots and verification documentation
+```
+
 
 ## Run locally
 
@@ -52,6 +140,7 @@ A guard with an active membership in the vehicle's society can list that society
 
 - Java 21
 - PostgreSQL
+- Node.js 20 or later and npm for the frontend
 
 Create a database, for example:
 
@@ -81,6 +170,20 @@ Start the application from the repository root:
 ```
 
 By default, the API listens at `http://localhost:8080`. Flyway migrations are applied at startup, and Hibernate validates the resulting schema (`ddl-auto=validate`).
+
+### Start the frontend
+
+With the backend running, open another terminal:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open `http://127.0.0.1:5173`. The Vite development proxy forwards `/api` requests to the backend. To change the backend address, copy `frontend/.env.example` to `frontend/.env.local` and set `API_PROXY_TARGET`.
+
+For frontend configuration, session behavior, and production routing, see the [frontend guide](frontend/README.md).
 
 ## Authentication
 
@@ -199,9 +302,15 @@ Registration numbers are trimmed and normalized to uppercase. A vehicle registra
 - A responsive web frontend is available in `frontend/`; no native mobile app is included. See its README for supported workflows and current integration limits.
 - Public registration creates resident accounts. The current API does not expose public admin or guard provisioning.
 - Movement history endpoints do not currently expose pagination or date/filter query parameters.
+- Plate search and movement type filters run in the browser on the downloaded history records.
+- Staff history includes all societies where the user has active membership; records do not currently identify the society.
+- Vehicle lookup does not expose current location. A successful movement response confirms location at the time of recording.
+- Admin gate listing and gate activation controls are not available in the current API.
+- History timestamps do not include timezone offsets.
+- Reloading the frontend requires signing in again. Frontend sign out clears the local session; issued JWTs remain valid until expiry.
 - No automated integration test coverage for all role and movement rules is documented yet.
 - Configure database credentials and the JWT signing secret securely for each environment before deployment.
 
 ---
 
-**DwaarPal** — API foundations for safer, more organized vehicle access in residential societies.
+**DwaarPal** — Community access, made simple.
