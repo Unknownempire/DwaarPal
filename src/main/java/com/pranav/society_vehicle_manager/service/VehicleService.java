@@ -169,6 +169,7 @@ public class VehicleService {
             throw new VehicleAlreadyProcessedException("Vehicle Request has already been processed");
         }
 
+
         //check vehicle belongs to the admins's society
         Society adminSociety = societyRepository.findById(societyId)
                 .orElseThrow(() -> new SocietyNotFoundException("Society not found"));
@@ -179,6 +180,12 @@ public class VehicleService {
             throw new AccessDeniedException("Vehicle Doesn't belongs to the admin's Society");
         }
 
+        Membership vehicleMembership = vehicle.getMembership();
+
+        // vehicle owner should also have an active membership
+        if(!vehicleMembership.getStatus().equals(MembershipStatus.ACTIVE)) {
+            throw new AccessDeniedException("Vehicle owner does not have an active membership");
+        }
         if (updateStatus == Status.APPROVED) {
             vehicle.setStatus(Status.APPROVED);
         } else if (updateStatus == Status.REJECTED) {

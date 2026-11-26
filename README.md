@@ -2,7 +2,7 @@
 
 DwaarPal is a Spring Boot REST API for managing residential society memberships, vehicle approvals, gates, and vehicle entry/exit records. Residents, society administrators, and security guards use authenticated, role-based endpoints to perform the actions allowed for their role.
 
-This repository contains the backend API. It does not currently contain a mobile or web frontend.
+This repository contains the Spring Boot API and a responsive React web frontend in [`frontend/`](frontend/README.md). The frontend connects to the existing endpoints; live integration verification and several backend enhancements remain pending. See the [frontend verification checklist](docs/frontend-verification.md).
 
 ## Current features
 
@@ -132,7 +132,7 @@ Protected endpoints require `Authorization: Bearer <accessToken>`. Role access i
 | `GET` | `/api/societies/{societyId}/buildings` | Public | List buildings in a society |
 | `GET` | `/api/buildings/{buildingId}/flats` | Public | List flats in a building |
 | `POST` | `/api/memberships` | Resident | Apply to join a society and flat |
-| `GET` | `/api/memberships/mine` | Resident | List own membership applications and memberships |
+| `GET` | `/api/memberships/mine` | Resident, admin, guard | List own memberships: all statuses for residents, active assignments for staff |
 | `GET` | `/api/memberships/pending?societyId={id}` | Admin | List pending applications for an authorized society |
 | `PATCH` | `/api/memberships/{membershipId}/decision?decision={ACTIVE\|REJECTED}` | Admin | Approve or reject a pending application |
 | `PATCH` | `/api/memberships/{membershipId}/leave` | Resident | End own active membership |
@@ -196,7 +196,7 @@ Registration numbers are trimmed and normalized to uppercase. A vehicle registra
 
 ## Current scope and limitations
 
-- The repository provides backend APIs only; a mobile app/frontend has not been implemented here.
+- A responsive web frontend is available in `frontend/`; no native mobile app is included. See its README for supported workflows and current integration limits.
 - Public registration creates resident accounts. The current API does not expose public admin or guard provisioning.
 - Movement history endpoints do not currently expose pagination or date/filter query parameters.
 - No automated integration test coverage for all role and movement rules is documented yet.

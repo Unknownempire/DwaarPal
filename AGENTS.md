@@ -14,6 +14,20 @@
 - Do not treat an API as complete until this test, bug-fix, and retest loop is complete.
 - The user runs Postman and automated tests unless they explicitly ask otherwise. Do not run automated tests or implementation commands unless asked. Postman request guidance and reviewing reported results are welcome.
 
+## Local test accounts
+
+- User-provided resident, admin, and guard test credentials are stored in the repository-root `.env.test.local`, which is ignored by Git.
+- Variable names follow `DWAARPAL_TEST_{RESIDENT|ADMIN|GUARD}_{PHONE|PASSWORD}`. Read only when needed for an authorized local test; do not print values, log request bodies or authorization headers, or copy credentials into source files, documentation, Postman exports, or frontend configuration.
+- This file is a local credential reference, not automatically loaded by Spring Boot or Vite. Do not add `VITE_` prefixes or import it into browser code.
+- Use these accounts only against the local test backend. Storing them does not create accounts, verify their validity, or authorize running tests; follow the Postman and testing instructions above.
+
+## Bug tracker and approval
+
+- The shared tracker is `outputs/dwaarpal-bug-tracker/DwaarPal-bug-tracker.xlsx`. The initial six reviewed findings were approved for tracking on 24 November 2026; this is not approval to implement fixes.
+- Whenever a new bug or risk is found, explain the trigger, behavior, impact, and code evidence to the user. Distinguish confirmed defects from untested risks, missing workflows, and test gaps. Ask for approval before adding a new tracker entry; do not add it until approval arrives.
+- Import the existing workbook when updating it, preserve its IDs, status, notes and unrelated entries, and check for duplicates. Do not replace it with a regenerated initial list.
+- Fix one approved item at a time. Keep implementation approval separate from approval to track an issue. Mark API fixes verified only after the relevant Postman fix-and-retest loop passes; a successful build alone is not verification.
+
 ## Subagent reviews
 
 When subagents are requested or useful, use two focused reviewers. Spawn both using the project custom agent named `config-agent` from `.codex/agents/config-agent.toml`; give each a separate bounded prompt for its review focus:

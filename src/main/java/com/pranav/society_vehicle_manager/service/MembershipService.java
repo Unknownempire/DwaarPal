@@ -72,9 +72,29 @@ public class MembershipService {
 
     @Transactional(readOnly = true)
     public List<MembershipResponse> myMemberships(long authenticatedUserId) {
-        User user = requireActiveResident(authenticatedUserId);
-        return membershipRepository.findByUserOrderByAppliedAtDesc(user).stream()
-                .map(membershipMapper::toResponse).toList();
+//        User user = requireActiveResident(authenticatedUserId);
+        User user = getUser(authenticatedUserId);
+        if(user.getStatus() != AccountStatus.ACTIVE) {
+            throw new AccessDeniedException("Inactive accounts cannot view memberships");
+        }
+        List<Membership> memberships;
+
+        if (user.getRole() == Role.RESIDENT) {
+            memberships =
+                    membershipRepository.findByUserOrderByAppliedAtDesc(user);
+        } else if (user.getRole() == Role.ADMIN
+                || user.getRole() == Role.GUARD) {
+            memberships =
+                    membershipRepository.findByUserAndStatus(
+                            user, MembershipStatus.ACTIVE);
+        } else {
+            throw new AccessDeniedException(
+                    "This role cannot view memberships");
+        }
+
+        return memberships.stream()
+                .map(membershipMapper::toResponse)
+                .toList();
     }
 
     @Transactional(readOnly = true)

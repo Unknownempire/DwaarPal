@@ -1,0 +1,59 @@
+{
+  "issue": "DP-001",
+  "verifiedOn": "2026-11-24",
+  "target": "http://localhost:8080",
+  "setup": "Local HTTP; credentials held in memory and disposable credentials in a Git-ignored local file",
+  "decisions": [
+    {
+      "scenario": "1 Active membership permits approval",
+      "httpStatus": 200,
+      "passed": true,
+      "postmanAssertionsPassed": 1,
+      "cliExit": 0
+    },
+    {
+      "scenario": "3 Different-society admin is denied",
+      "httpStatus": 403,
+      "passed": true,
+      "postmanAssertionsPassed": 1,
+      "cliExit": 1
+    },
+    {
+      "scenario": "2 Approval after owner leaves is denied",
+      "httpStatus": 403,
+      "passed": true,
+      "postmanAssertionsPassed": 1,
+      "cliExit": 1
+    },
+    {
+      "scenario": "2 Rejection after owner leaves is denied",
+      "httpStatus": 403,
+      "passed": true,
+      "postmanAssertionsPassed": 1,
+      "cliExit": 1
+    }
+  ],
+  "stateAssertionsPassed": 10,
+  "failures": 0,
+  "overallExit": 0,
+  "fixture": {
+    "userId": 16,
+    "membershipId": 14,
+    "finalMembershipStatus": "INACTIVE",
+    "vehicles": [
+      "DP001CD9A53497",
+      "DP001DD9A53497"
+    ]
+  },
+  "earlierPartialFixture": {
+    "note": "Retained from earlier run that misclassified the expected 403 CLI exit; membership not changed in final run",
+    "userId": 15,
+    "membershipId": 13,
+    "vehicles": [
+      "DP001AD9B34B9F",
+      "DP001BD9B34B9F"
+    ]
+  },
+  "limitation": "Sequential scenarios only; concurrent approval versus membership leave is not tested",
+  "cliNote": "Installed Postman CLI exits 1 on expected HTTP 403 even with its assertion passing."
+}

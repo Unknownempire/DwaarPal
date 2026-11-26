@@ -85,7 +85,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/vehicles/*").hasAnyRole("RESIDENT", "GUARD", "ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/societies/*/gates").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/memberships").hasRole("RESIDENT")
-                        .requestMatchers(HttpMethod.GET, "/api/memberships/mine").hasRole("RESIDENT")
+                        .requestMatchers(HttpMethod.GET, "/api/memberships/mine").hasAnyRole("RESIDENT","ADMIN","GUARD")
                         .requestMatchers(HttpMethod.GET, "/api/memberships/pending").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PATCH, "/api/memberships/*/decision").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PATCH, "/api/memberships/*/leave").hasRole("RESIDENT")
