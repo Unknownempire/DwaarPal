@@ -69,10 +69,6 @@ public class GateService {
         if (user.getStatus() != AccountStatus.ACTIVE) {
             throw new AccessDeniedException("Inactive accounts cannot view society gates");
         }
-        if(user.getRole() != Role.GUARD) {
-            throw new AccessDeniedException("User is not a Guard");
-        }
-        // now get the gates for this guards society
 
         Society society = societyRepository.findById(societyId)
                 .orElseThrow(() -> new SocietyNotFoundException("Society not found"));
@@ -86,5 +82,6 @@ public class GateService {
              .map(gateMapper::toResponse)
              .toList();
     }
+
 
 }

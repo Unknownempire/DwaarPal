@@ -8,4 +8,5 @@ import lombok.Setter;
 public class GateResponse {
     private Long id;
     private String name;
+    private boolean active;
 }

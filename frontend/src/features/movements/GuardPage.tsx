@@ -6,7 +6,7 @@ import { api, ApiError, params, registrationPath } from '../../lib/api';
 import { useAuth } from '../auth/AuthContext';
 import { getVehicle } from '../vehicles/api';
 import { myMemberships, type Membership } from '../memberships/api';
-import type { Gate } from '../gates/GatePage';
+import { societyGates } from '../gates/api';
 import { serverTime, staffHistory, type Movement } from './api';
 import { MovementList } from './HistoryPage';
 import {
@@ -59,10 +59,10 @@ function AssignedGuardPage({ memberships }: { memberships: Membership[] }) {
   const recording = useIsMutating({ mutationKey: ['record-movement', session!.userId] }) > 0;
   const gates = useQuery({
     queryKey: ['gates', session!.userId, society],
-    queryFn: ({ signal }) => api<Gate[]>(`/gates?${params({ societyId: society })}`, { signal }),
+    queryFn: ({ signal }) => societyGates(society, signal),
     enabled: !!society,
   });
-  const availableGates = gates.isError ? [] : (gates.data ?? []);
+  const availableGates = gates.isError ? [] : (gates.data ?? []).filter((item) => item.active);
   const recent = useQuery({
     queryKey: ['history', session!.userId, 'all'],
     queryFn: ({ signal }) => staffHistory(signal),
@@ -123,8 +123,8 @@ function AssignedGuardPage({ memberships }: { memberships: Membership[] }) {
         {society && (
           <>
             <QueryState pending={gates.isPending} error={gates.error} retry={gates.refetch} />
-            {gates.data?.length === 0 && (
-              <Notice>No gates are available. Ask your administrator to create one.</Notice>
+            {gates.isSuccess && availableGates.length === 0 && (
+              <Notice>No active gates are available. Contact your administrator.</Notice>
             )}
           </>
         )}

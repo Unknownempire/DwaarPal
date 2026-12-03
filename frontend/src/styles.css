@@ -487,6 +487,21 @@ select {
   background: #fcf0eb;
   font-weight: 700;
 }
+.sidebar nav a,
+.sidebar-bottom a,
+.sidebar-bottom button,
+.account-pill {
+  transition: background-color 150ms ease, color 150ms ease;
+}
+@media (hover: hover) {
+  .sidebar nav a:hover,
+  .sidebar-bottom a:hover,
+  .sidebar-bottom button:hover,
+  .account-pill:hover {
+    background-color: #fcf0eb;
+    color: #b3402a;
+  }
+}
 .sidebar-bottom {
   margin-top: auto;
   padding: 26px 12px 0;
@@ -503,7 +518,8 @@ select {
   text-align: left;
   background: none;
   border: 0;
-  padding: 10px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
   text-decoration: none;
   font-size: 0.9rem;
 }
@@ -538,6 +554,8 @@ select {
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 10px;
 }
 .avatar {
   display: inline-flex;
@@ -630,6 +648,7 @@ select {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 20px;
+  margin-bottom: 1rem;
 }
 .card {
   border-radius: var(--radius);
@@ -644,6 +663,177 @@ select {
   align-items: center;
   gap: 12px;
   margin-bottom: 24px;
+}
+.gates-community-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 32px;
+  padding: 28px;
+  border-radius: 22px;
+  box-shadow: 0 8px 22px #17263a0a;
+  margin-bottom: 36px;
+}
+.gates-community-identity {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  flex: 1 1 300px;
+}
+.gates-community-icon {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  background: #fce5d7;
+  border-radius: 28px;
+}
+.gates-community-icon img {
+  object-fit: contain;
+  filter: sepia(1) saturate(2) hue-rotate(335deg) brightness(0.7);
+}
+.gates-community-copy {
+  min-width: 0;
+}
+.gates-community-copy .eyebrow {
+  color: #9c5a39;
+  letter-spacing: 0.06em;
+  margin-bottom: 7px;
+}
+.gates-community-copy h2 {
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  margin-bottom: 4px;
+}
+.gates-community-copy p:last-child {
+  margin: 0;
+}
+.gates-community-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 22px;
+  max-width: 100%;
+}
+.gates-community-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.gates-community-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+.gates-society-switch {
+  position: relative;
+}
+.gates-society-switch summary,
+.gates-switch-disabled {
+  padding: 9px 18px;
+  border: 1px solid #344357;
+  border-radius: 999px;
+  background: white;
+  color: var(--navy);
+  font-size: 0.9rem;
+}
+.gates-society-switch summary {
+  cursor: pointer;
+}
+.gates-society-switch summary:hover {
+  background: #fcf0eb;
+}
+.gates-society-switch ul {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 5;
+  width: 280px;
+  max-width: calc(100vw - 56px);
+  max-height: 260px;
+  overflow-y: auto;
+  list-style: none;
+  padding: 6px;
+  margin: 0;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px #17263a1a;
+}
+.gates-society-switch button {
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px;
+  background: white;
+  color: var(--navy);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.gates-society-switch button:hover,
+.gates-society-switch button[aria-current='true'] {
+  background: #fcf0eb;
+  color: var(--orange-dark);
+}
+.gates-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.gate-card {
+  padding: 26px;
+  border-radius: 22px;
+  box-shadow: 0 8px 22px #17263a0a;
+}
+.gate-card-icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #edf2f6;
+  margin-bottom: 18px;
+}
+.gate-card h3 {
+  font-size: 1.55rem;
+  letter-spacing: -0.035em;
+  margin-bottom: 12px;
+}
+.gate-card .badge,
+.gates-community-card .badge {
+  border-radius: 999px;
+  padding: 6px 13px;
+}
+@media (max-width: 700px) {
+  .gates-community-card {
+    padding: 22px;
+    gap: 22px;
+  }
+  .gates-community-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 22px;
+  }
+  .gates-community-icon img {
+    width: 44px;
+    height: 44px;
+  }
+  .gates-community-details {
+    width: 100%;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .gates-community-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .gates-grid {
+    grid-template-columns: 1fr;
+  }
 }
 .card-top .eyebrow {
   margin: 0;

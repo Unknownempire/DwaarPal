@@ -7,6 +7,7 @@ import { VehiclePage, VehicleRegistrationPage } from '../features/vehicles/Vehic
 import { ReviewPage } from '../features/admin/ReviewPage';
 import { AdminWorkspace } from '../features/admin/AdminWorkspace';
 import { GatePage } from '../features/gates/GatePage';
+import { SocietyGatesPage } from '../features/gates/SocietyGatesPage';
 import { GuardPage } from '../features/movements/GuardPage';
 import { HistoryPage } from '../features/movements/HistoryPage';
 
@@ -69,11 +70,13 @@ function Workspace({ role }: { role: Role }) {
       ? [
           [base, 'My vehicles', 'vehicle'],
           [`${base}/memberships`, 'Memberships', 'membership'],
+          [`${base}/gates`, 'Gates', 'gate'],
           [`${base}/history`, 'History', 'history'],
         ]
       : role === 'GUARD'
         ? [
             [base, 'Gate workspace', 'gate'],
+            [`${base}/gates`, 'Gates', 'gate'],
             [`${base}/history`, 'History', 'history'],
           ]
         : [
@@ -198,11 +201,13 @@ export function App() {
         <Route path="memberships" element={<MembershipPage />} />
         <Route path="memberships/apply" element={<MembershipApplicationPage />} />
         <Route path="vehicles/new" element={<VehicleRegistrationPage />} />
+        <Route path="gates" element={<SocietyGatesPage />} />
         <Route path="history" element={<HistoryPage />} />
         <Route path="account" element={<AccountPage />} />
       </Route>
       <Route path="/guard" element={<Workspace role="GUARD" />}>
         <Route index element={<GuardPage />} />
+        <Route path="gates" element={<SocietyGatesPage />} />
         <Route path="history" element={<HistoryPage />} />
         <Route path="account" element={<AccountPage />} />
       </Route>

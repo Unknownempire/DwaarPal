@@ -145,6 +145,11 @@ export function VehiclePage() {
             </h2>
             <p className="plate">{vehicle.registrationNumber}</p>
             <p className="muted">
+              {memberships.data?.find(
+                (membership) => membership.id === vehicle.membershipId
+              )?.societyName ?? 'Society unavailable'}
+            </p>
+            <p className="muted">
               {vehicle.flatNumber ? `Flat ${vehicle.flatNumber}` : 'No flat assigned'} · Membership{' '}
               {vehicle.membershipStatus.toLowerCase()}
             </p>

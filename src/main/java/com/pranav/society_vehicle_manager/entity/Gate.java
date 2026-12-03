@@ -17,6 +17,9 @@ public class Gate {
     @Column(nullable = false)
     private String name;
 
+    @Column(nullable = false)
+    private boolean active = true;
+
     @ManyToOne
     @JoinColumn(name = "society_id", nullable = false)
     private Society society;

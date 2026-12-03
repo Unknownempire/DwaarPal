@@ -12,6 +12,7 @@ public class GateMapper {
 
         response.setId(gate.getId());
         response.setName(gate.getName());
+        response.setActive(gate.isActive());
 
         return response;
     }

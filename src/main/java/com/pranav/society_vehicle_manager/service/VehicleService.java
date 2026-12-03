@@ -272,6 +272,10 @@ public class VehicleService {
             throw new AccessDeniedException("Gate does not belong to society : " + society.getName());
         }
 
+        if (!gate.isActive()) {
+            throw new InvalidVehicleMovementException("Inactive gates cannot be used for entry or exit");
+        }
+
         // checking the location status of the vehicle
         if (EntryExitType.ENTRY.equals(entryExitType)) {
             if (VehicleLocationStatus.INSIDE.equals(vehicle.getLocationStatus())) {
